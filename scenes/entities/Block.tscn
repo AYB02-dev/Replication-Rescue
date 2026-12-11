@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/block.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/img/tile_top.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/img/tile_fill.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="shape_1"]
+resource_local_to_scene = true
+size = Vector2(128, 64)
+
+[node name="Block" type="StaticBody2D"]
+script = ExtResource("1")
+size = Vector2(128, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(64, 32)
+shape = SubResource("shape_1")
+
+[node name="Top" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
+[node name="Fill" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(0, 32)
+texture = ExtResource("3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)

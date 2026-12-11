@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/terminal.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/img/master_node.png" id="2"]
+
+[node name="TerminalMaster" type="Node2D"]
+z_index = 1
+script = ExtResource("1")
+kind = "master"
+label_text = "MASTER NODE"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -48)
+texture = ExtResource("2")
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = -80.0
+offset_top = -122.0
+offset_right = 80.0
+offset_bottom = -100.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.886275, 0.909804, 0.941176, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 14
+text = "MASTER NODE"
+
+[node name="PromptLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = -80.0
+offset_top = -146.0
+offset_right = 80.0
+offset_bottom = -122.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.992157, 0.878431, 0.278431, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = "[E] Terminal"

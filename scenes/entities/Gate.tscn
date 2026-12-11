@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/gate.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/img/firewall.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="shape_1"]
+size = Vector2(28, 230)
+
+[node name="Gate" type="StaticBody2D"]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -115)
+shape = SubResource("shape_1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(-14, -230)
+texture = ExtResource("2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 28, 230)
+
+[node name="FirewallLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = -36.0
+offset_top = -254.0
+offset_right = 54.0
+offset_bottom = -234.0
+theme_override_colors/font_color = Color(0.992157, 0.729412, 0.454902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 14
+text = "FIREWALL"

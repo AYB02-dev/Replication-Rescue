@@ -1,0 +1,274 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/terminal_ui.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="sb_1"]
+bg_color = Color(0.03, 0.06, 0.1, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="sb_2"]
+bg_color = Color(0.0862745, 0.639216, 0.290196, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="sb_3"]
+bg_color = Color(0.26902, 0.711373, 0.432157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="sb_4"]
+bg_color = Color(0.0690196, 0.511373, 0.232157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="sb_5"]
+bg_color = Color(0.177647, 0.675294, 0.361176, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="sb_6"]
+bg_color = Color(0.278431, 0.333333, 0.411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="sb_7"]
+bg_color = Color(0.422745, 0.466667, 0.529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="sb_8"]
+bg_color = Color(0.222745, 0.266667, 0.329412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="sb_9"]
+bg_color = Color(0.350588, 0.4, 0.470588, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[node name="TerminalUI" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 110.0
+offset_right = 1056.0
+offset_bottom = 530.0
+theme_override_styles/panel = SubResource("sb_1")
+
+[node name="TitleLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 14.0
+offset_right = 828.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.992157, 0.878431, 0.278431, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 28
+text = "TERMINAL MASTER NODE"
+
+[node name="StepLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 58.0
+offset_right = 428.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.576471, 0.772549, 0.992157, 1)
+theme_override_font_sizes/font_size = 16
+text = "Query 1 dari 2"
+
+[node name="InfoLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 88.0
+offset_right = 928.0
+offset_bottom = 178.0
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "Penjelasan query tampil di sini."
+
+[node name="PromptLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 180.0
+offset_right = 628.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_font_sizes/font_size = 16
+text = "Ketik query berikut lalu tekan Enter:"
+
+[node name="TargetLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 206.0
+offset_right = 928.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(0.290196, 0.870588, 0.501961, 1)
+theme_override_font_sizes/font_size = 24
+text = "SHOW MASTER STATUS;"
+
+[node name="QueryInput" type="LineEdit" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 252.0
+offset_right = 932.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 22
+placeholder_text = "ketik query di sini..."
+
+[node name="MessageLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 310.0
+offset_right = 928.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0.988235, 0.647059, 0.647059, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+
+[node name="BtnSend" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 356.0
+offset_right = 732.0
+offset_bottom = 402.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("sb_2")
+theme_override_styles/hover = SubResource("sb_3")
+theme_override_styles/pressed = SubResource("sb_4")
+theme_override_styles/focus = SubResource("sb_5")
+text = "KIRIM (Enter)"
+
+[node name="BtnClose" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 748.0
+offset_top = 356.0
+offset_right = 948.0
+offset_bottom = 402.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("sb_6")
+theme_override_styles/hover = SubResource("sb_7")
+theme_override_styles/pressed = SubResource("sb_8")
+theme_override_styles/focus = SubResource("sb_9")
+text = "TUTUP (Esc)"

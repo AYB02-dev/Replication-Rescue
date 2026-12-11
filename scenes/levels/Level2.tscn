@@ -1,0 +1,284 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Block.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Platform.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Gate.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/entities/TerminalMaster.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/entities/TerminalSlave.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/entities/PickupPacket.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/entities/PickupHeart.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/entities/PickupAck.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/entities/PickupTurbo.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Enemy.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Player.tscn" id="12"]
+
+[sub_resource type="RectangleShape2D" id="shape_1"]
+size = Vector2(60, 1400)
+
+[sub_resource type="RectangleShape2D" id="shape_2"]
+size = Vector2(60, 1400)
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1")
+level_width = 4400.0
+required_slaves = 2
+time_limit = 160.0
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Ground1" parent="Ground" instance=ExtResource("2")]
+position = Vector2(0, 540)
+size = Vector2(900, 140)
+
+[node name="Ground2" parent="Ground" instance=ExtResource("2")]
+position = Vector2(1040, 540)
+size = Vector2(660, 140)
+
+[node name="Ground3" parent="Ground" instance=ExtResource("2")]
+position = Vector2(1850, 540)
+size = Vector2(750, 140)
+
+[node name="Ground4" parent="Ground" instance=ExtResource("2")]
+position = Vector2(2750, 540)
+size = Vector2(750, 140)
+
+[node name="Ground5" parent="Ground" instance=ExtResource("2")]
+position = Vector2(3640, 540)
+size = Vector2(760, 140)
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Platform1" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(560, 460)
+size = Vector2(128, 20)
+
+[node name="Platform2" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(720, 380)
+size = Vector2(128, 20)
+
+[node name="Platform3" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(1180, 460)
+size = Vector2(128, 20)
+
+[node name="Platform4" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(1340, 380)
+size = Vector2(128, 20)
+
+[node name="Platform5" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(1990, 460)
+size = Vector2(128, 20)
+
+[node name="Platform6" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(2150, 380)
+size = Vector2(128, 20)
+
+[node name="Platform7" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(2850, 460)
+size = Vector2(128, 20)
+
+[node name="Platform8" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(3020, 380)
+size = Vector2(128, 20)
+
+[node name="Platform9" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(3780, 460)
+size = Vector2(128, 20)
+
+[node name="Platform10" parent="Platforms" instance=ExtResource("3")]
+position = Vector2(3950, 380)
+size = Vector2(128, 20)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Wall1" parent="Walls" instance=ExtResource("2")]
+position = Vector2(1450, 476)
+size = Vector2(64, 64)
+
+[node name="Wall2" parent="Walls" instance=ExtResource("2")]
+position = Vector2(2300, 476)
+size = Vector2(64, 64)
+
+[node name="Wall3" parent="Walls" instance=ExtResource("2")]
+position = Vector2(3250, 476)
+size = Vector2(64, 64)
+
+[node name="Wall4" parent="Walls" instance=ExtResource("2")]
+position = Vector2(4100, 476)
+size = Vector2(64, 64)
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="LeftBound" type="StaticBody2D" parent="Bounds"]
+position = Vector2(-30, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LeftBound"]
+shape = SubResource("shape_1")
+
+[node name="RightBound" type="StaticBody2D" parent="Bounds"]
+position = Vector2(4430, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
+shape = SubResource("shape_2")
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="Gate1" parent="Gates" instance=ExtResource("4")]
+position = Vector2(500, 540)
+
+[node name="Terminals" type="Node2D" parent="."]
+
+[node name="Master" parent="Terminals" instance=ExtResource("5")]
+position = Vector2(220, 540)
+
+[node name="Slave1" parent="Terminals" instance=ExtResource("6")]
+position = Vector2(2500, 540)
+label_text = "SLAVE NODE 1"
+
+[node name="Slave2" parent="Terminals" instance=ExtResource("6")]
+position = Vector2(4280, 540)
+label_text = "SLAVE NODE 2"
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Packet1" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(620, 430)
+
+[node name="Packet2" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(780, 350)
+
+[node name="Packet3" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(1240, 430)
+
+[node name="Packet4" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(1400, 350)
+
+[node name="Packet5" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(1600, 505)
+
+[node name="Packet6" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(2050, 430)
+
+[node name="Packet7" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(2210, 350)
+
+[node name="Packet8" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(2500, 505)
+
+[node name="Packet9" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(2910, 430)
+
+[node name="Packet10" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(3080, 350)
+
+[node name="Packet11" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(3400, 505)
+
+[node name="Packet12" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(3840, 430)
+
+[node name="Packet13" parent="Pickups" instance=ExtResource("7")]
+position = Vector2(4010, 350)
+
+[node name="Heart1" parent="Pickups" instance=ExtResource("8")]
+position = Vector2(1100, 505)
+
+[node name="Heart2" parent="Pickups" instance=ExtResource("8")]
+position = Vector2(1900, 505)
+
+[node name="Heart3" parent="Pickups" instance=ExtResource("8")]
+position = Vector2(2800, 505)
+
+[node name="Heart4" parent="Pickups" instance=ExtResource("8")]
+position = Vector2(3700, 505)
+
+[node name="Ack1" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(400, 505)
+
+[node name="Ack2" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(680, 505)
+
+[node name="Ack3" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(970, 460)
+
+[node name="Ack4" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(1300, 505)
+
+[node name="Ack5" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(1775, 460)
+
+[node name="Ack6" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(2420, 505)
+
+[node name="Ack7" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(2675, 460)
+
+[node name="Ack8" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(3300, 505)
+
+[node name="Ack9" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(3570, 460)
+
+[node name="Ack10" parent="Pickups" instance=ExtResource("9")]
+position = Vector2(4200, 505)
+
+[node name="Turbo1" parent="Pickups" instance=ExtResource("10")]
+position = Vector2(1150, 505)
+
+[node name="Turbo2" parent="Pickups" instance=ExtResource("10")]
+position = Vector2(3000, 505)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Enemy1" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(800, 420)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(1250, 430)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy3" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(1600, 430)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy4" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(2000, 420)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy5" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(2400, 430)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy6" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(2900, 420)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy7" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(3250, 430)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy8" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(3700, 430)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy9" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(4050, 420)
+speed = 108.0
+wobble = 20.0
+
+[node name="Enemy10" parent="Enemies" instance=ExtResource("11")]
+position = Vector2(4250, 440)
+speed = 108.0
+wobble = 20.0
+
+[node name="Player" parent="." instance=ExtResource("12")]
+position = Vector2(110, 514)
